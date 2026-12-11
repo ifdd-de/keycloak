@@ -1,5 +1,20 @@
 # Changelog
 
+## [Unreleased]
+
+- The signed-in role and the write role of the nodes come from the variables
+  that ifdd-be checks: `ifdd_be_role_public` and `ifdd_be_role_nodes_write`
+  replace `ifdd_keycloak_role_public` and `ifdd_keycloak_role_nodes_write`.
+  Before, the two pairs could differ, and ifdd-be then answered 403 to every
+  user (`/prot_version`, writes). `ifdd_be_role_nodes_read` was shared before.
+  Upgrade: a `cruft update` gives the new variables their default
+  (`ifdd_public`, `ifdd_nodes_rw`); pass your values with
+  `--variables-to-update` (ifdd-meta does that) if they differ. A realm that is
+  already imported does not change.
+- README, realm and setup pages and the comments of the realm generator name
+  `ifdd-meta keycloak add-context-group` for further context patterns instead
+  of the old `keycloak_add_context_role.py`, which no longer exists.
+
 ## [26.11.11] - 2026-11-24
 
 - Version aligned across all ifdd-de repositories (26.11.11).

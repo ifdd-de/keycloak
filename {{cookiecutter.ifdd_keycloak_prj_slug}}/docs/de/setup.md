@@ -108,7 +108,7 @@ Stage:
 
 Menschen in der Admin-Konsole oder mit `keycloak_add_user.py` des
 Meta-Repositorys anlegen und Gruppen zuordnen. Ein neuer Benutzer hat nur
-`{{ cookiecutter.ifdd_keycloak_role_public }}` (angemeldet, keine weiteren
+`{{ cookiecutter.ifdd_be_role_public }}` (angemeldet, keine weiteren
 Rechte):
 
 | Gruppe | Rechte |
@@ -122,7 +122,7 @@ Rechte):
 Basis- und Aspekt-Kontexte brauchen nur eine Knotengruppe. Ein
 Domain-Kontext wie `sub1.dom1.{{ cookiecutter.ifdd_context_root }}` braucht
 zusätzlich ein Kontextmuster; Gruppen für weitere Muster legt
-`keycloak_add_context_role.py` des Meta-Repositorys an
+`ifdd-meta keycloak add-context-group` des Repositorys ifdd-de/meta an
 ({ref}`ifdd-keycloak-realm`).
 
 Für Grafana die Realm-Rollen `{{ cookiecutter.ifdd_ts_role_admin }}`,

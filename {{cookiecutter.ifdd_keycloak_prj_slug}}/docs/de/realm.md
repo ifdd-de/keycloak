@@ -119,9 +119,9 @@ UI prüfen die Client-Rollen (`resource_access`).
 
 | Rolle | Bedeutung |
 |---|---|
-| `{{ cookiecutter.ifdd_keycloak_role_public }}` | angemeldet, keine weiteren Rechte; die Standardrolle gewährt nur diese |
+| `{{ cookiecutter.ifdd_be_role_public }}` | angemeldet, keine weiteren Rechte; die Standardrolle gewährt nur diese |
 | `{{ cookiecutter.ifdd_be_role_nodes_read }}` | Knoten lesen; zugleich der Client Scope, der die Audience `{{ cookiecutter.ifdd_oidc_jwks_audience }}` hinzufügt |
-| `{{ cookiecutter.ifdd_keycloak_role_nodes_write }}` | Knoten schreiben |
+| `{{ cookiecutter.ifdd_be_role_nodes_write }}` | Knoten schreiben |
 | `{{ cookiecutter.ifdd_keycloak_role_nodes_priv }}` | privilegierter Lesezugriff |
 | `{{ cookiecutter.ifdd_context_root }}` | Kontextmuster für jeden Domain-Kontext unter der Wurzel; nur Client-Rolle |
 | `{{ cookiecutter.ifdd_ts_role_admin }}`, `{{ cookiecutter.ifdd_ts_role_editor }}`, `{{ cookiecutter.ifdd_ts_role_viewer }}` | Grafana Admin, Editor, Viewer (Realm-Rollen) |
@@ -131,7 +131,7 @@ UI prüfen die Client-Rollen (`resource_access`).
 | Gruppe | Gewährt |
 |---|---|
 | `{{ cookiecutter.ifdd_keycloak_group_nodes_readers }}` | `{{ cookiecutter.ifdd_be_role_nodes_read }}` |
-| `{{ cookiecutter.ifdd_keycloak_group_nodes_writers }}` | `{{ cookiecutter.ifdd_be_role_nodes_read }}`, `{{ cookiecutter.ifdd_keycloak_role_nodes_write }}` |
+| `{{ cookiecutter.ifdd_keycloak_group_nodes_writers }}` | `{{ cookiecutter.ifdd_be_role_nodes_read }}`, `{{ cookiecutter.ifdd_be_role_nodes_write }}` |
 | `{{ cookiecutter.ifdd_keycloak_group_nodes_privileged }}` | `{{ cookiecutter.ifdd_be_role_nodes_read }}`, `{{ cookiecutter.ifdd_keycloak_role_nodes_priv }}` |
 | `{{ cookiecutter.ifdd_keycloak_wf_admin_group }}` | nur Mitgliedschaft (Claim `groups`), für das Login-Gate von wf |
 {%- if cookiecutter.ifdd_keycloak_lab_client_id %}
@@ -194,8 +194,9 @@ die es gewährt, und die Service-Accounts von
 `{{ cookiecutter.ifdd_keycloak_ct_client_id }}` und
 `{{ cookiecutter.ifdd_ts_oidc_client_id }}` halten es. Menschen bekommen
 Muster nur über Gruppen, zusammen mit einer Knotengruppe. Weitere Muster, je
-mit ihrer Gruppe `ifdd_ctx_<pattern>`, legt `keycloak_add_context_role.py`
-des Meta-Repositorys in einem laufenden Realm an.
+mit ihrer Gruppe `ifdd_ctx_<pattern>`, legt
+`ifdd-meta keycloak add-context-group` des Repositorys ifdd-de/meta in einem
+laufenden Realm an.
 
 ## Zeitreihen-API
 
@@ -238,8 +239,8 @@ Admin-Konsole.
 Ein Realm, der vor den Kontextmustern importiert wurde, hat weder die Rolle
 `{{ cookiecutter.ifdd_context_root }}` noch ihre Gruppe, und den
 Service-Accounts fehlt sie: Sie sehen dann keinen Domain-Kontext. Beides mit
-`keycloak_add_context_role.py {{ cookiecutter.ifdd_context_root }}` des
-Meta-Repositorys anlegen, dann in der Admin-Konsole die Rolle des Clients
+`ifdd-meta keycloak add-context-group {{ cookiecutter.ifdd_context_root }}`
+(Repository ifdd-de/meta) anlegen, dann in der Admin-Konsole die Rolle des Clients
 `{{ cookiecutter.ifdd_oidc_backend_client_id }}` den Service-Accounts von
 `{{ cookiecutter.ifdd_keycloak_api_client_id }}`,
 `{{ cookiecutter.ifdd_keycloak_ct_client_id }}` und

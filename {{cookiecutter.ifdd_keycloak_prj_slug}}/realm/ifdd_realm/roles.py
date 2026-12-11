@@ -7,8 +7,9 @@ alongside. Every node grant below gives both.
 
 A context pattern is a client role of the backend client whose name has a
 dot (ifdd-be-core, "Contexts and access"); it exists only as a client role.
-The template knows one, the context root; further patterns are created with
-keycloak_add_context_role.py of the meta repository.
+The template knows one, the context root; a further pattern and its group come
+with `ifdd-meta keycloak add-context-group` (repository ifdd-de/meta) or the
+admin console.
 
 ifdd-ts-api has a client of its own that only carries roles: read, write and
 store patterns (client roles with a dot, the same syntax). The context root

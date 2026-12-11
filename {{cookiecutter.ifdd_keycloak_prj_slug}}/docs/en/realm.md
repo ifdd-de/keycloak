@@ -114,9 +114,9 @@ UI check the client roles (`resource_access`).
 
 | Role | Meaning |
 |---|---|
-| `{{ cookiecutter.ifdd_keycloak_role_public }}` | signed in, no further rights; the default role grants only this |
+| `{{ cookiecutter.ifdd_be_role_public }}` | signed in, no further rights; the default role grants only this |
 | `{{ cookiecutter.ifdd_be_role_nodes_read }}` | read nodes; also the client scope that adds the audience `{{ cookiecutter.ifdd_oidc_jwks_audience }}` |
-| `{{ cookiecutter.ifdd_keycloak_role_nodes_write }}` | write nodes |
+| `{{ cookiecutter.ifdd_be_role_nodes_write }}` | write nodes |
 | `{{ cookiecutter.ifdd_keycloak_role_nodes_priv }}` | privileged read access |
 | `{{ cookiecutter.ifdd_context_root }}` | context pattern for every domain context below the root; client role only |
 | `{{ cookiecutter.ifdd_ts_role_admin }}`, `{{ cookiecutter.ifdd_ts_role_editor }}`, `{{ cookiecutter.ifdd_ts_role_viewer }}` | Grafana Admin, Editor, Viewer (realm roles) |
@@ -126,7 +126,7 @@ UI check the client roles (`resource_access`).
 | Group | Grants |
 |---|---|
 | `{{ cookiecutter.ifdd_keycloak_group_nodes_readers }}` | `{{ cookiecutter.ifdd_be_role_nodes_read }}` |
-| `{{ cookiecutter.ifdd_keycloak_group_nodes_writers }}` | `{{ cookiecutter.ifdd_be_role_nodes_read }}`, `{{ cookiecutter.ifdd_keycloak_role_nodes_write }}` |
+| `{{ cookiecutter.ifdd_keycloak_group_nodes_writers }}` | `{{ cookiecutter.ifdd_be_role_nodes_read }}`, `{{ cookiecutter.ifdd_be_role_nodes_write }}` |
 | `{{ cookiecutter.ifdd_keycloak_group_nodes_privileged }}` | `{{ cookiecutter.ifdd_be_role_nodes_read }}`, `{{ cookiecutter.ifdd_keycloak_role_nodes_priv }}` |
 | `{{ cookiecutter.ifdd_keycloak_wf_admin_group }}` | membership only (claim `groups`), for the login gate of wf |
 {%- if cookiecutter.ifdd_keycloak_lab_client_id %}
@@ -190,7 +190,7 @@ that grants it, and the service accounts of
 `{{ cookiecutter.ifdd_ts_oidc_client_id }}` hold it. People get patterns only
 through groups, together with a node group. Further patterns, each with its
 group `ifdd_ctx_<pattern>`, are created in a running realm with
-`keycloak_add_context_role.py` of the meta repository.
+`ifdd-meta keycloak add-context-group` of the repository ifdd-de/meta.
 
 ## Time series API
 
@@ -232,8 +232,8 @@ A realm imported by an older template does not get later changes from
 A realm imported before the context patterns has neither the role
 `{{ cookiecutter.ifdd_context_root }}` nor its group, and the service accounts
 lack it: they then see no domain context. Create both with
-`keycloak_add_context_role.py {{ cookiecutter.ifdd_context_root }}` of the meta
-repository, then, in the admin console, assign the role of the client
+`ifdd-meta keycloak add-context-group {{ cookiecutter.ifdd_context_root }}`
+(repository ifdd-de/meta), then, in the admin console, assign the role of the client
 `{{ cookiecutter.ifdd_oidc_backend_client_id }}` to the service accounts of
 `{{ cookiecutter.ifdd_keycloak_api_client_id }}`,
 `{{ cookiecutter.ifdd_keycloak_ct_client_id }}` and

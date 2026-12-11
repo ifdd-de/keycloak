@@ -376,6 +376,21 @@ def test_another_context_root(tmp_path):
     assert "ifdd_ctx_example.ifdd.de" in {g["name"] for g in realm["groups"]}
 
 
+def test_role_names_are_those_ifdd_be_checks(tmp_path):
+    """Signed-in and write role come from the variables ifdd-be checks (shared, not doubled)."""
+    realm = realm_of(render(tmp_path, ifdd_be_role_public="x_public",
+                            ifdd_be_role_nodes_write="x_rw"))[1]
+    backend = next(c for c in realm["clients"] if c["publicClient"])["clientId"]
+    assert {"x_public", "x_rw"} <= {r["name"] for r in realm["roles"]["realm"]}
+    assert {"x_public", "x_rw"} <= {r["name"] for r in realm["roles"]["client"][backend]}
+    assert {"ifdd_public", "ifdd_nodes_rw"}.isdisjoint(
+        {r["name"] for r in realm["roles"]["client"][backend]})
+    default = next(r for r in realm["roles"]["realm"] if r["name"] == realm["defaultRole"]["name"])
+    assert "x_public" in default["composites"]["client"][backend]
+    groups = {g["name"]: g for g in realm["groups"]}
+    assert "x_rw" in groups["ifdd_nodes_writers"]["clientRoles"][backend]
+
+
 def test_user_admin_client(instance):
     """Client credentials only, and of realm-management nothing but manage-users."""
     realm = realm_of(instance)[1]

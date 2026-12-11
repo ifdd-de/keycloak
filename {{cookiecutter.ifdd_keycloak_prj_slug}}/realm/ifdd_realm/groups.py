@@ -3,8 +3,8 @@ from . import roles
 from .model import Group
 from .values import Values
 
-# Group of a context pattern: ifdd_ctx_<pattern>. keycloak_add_context_role.py
-# of the meta repository uses the same prefix.
+# Group of a context pattern: ifdd_ctx_<pattern>. `ifdd-meta keycloak
+# add-context-group` (repository ifdd-de/meta) uses the same prefix.
 CONTEXT_GROUP_PREFIX = "ifdd_ctx_"
 
 
