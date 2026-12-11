@@ -54,8 +54,9 @@ expect without repeating values.
 | `ifdd_oidc_backend_client_id` | `ifdd` | public client of ifdd-ui and ifdd-be |
 | `ifdd_oidc_jwks_audience` | = backend client | audience ifdd-be checks; added to the tokens of all service clients |
 | `ifdd_be_url`, `ifdd_ui_url` | `https://be.example.org`, `https://ui.example.org` | redirect URIs of the backend client; no trailing slash |
-| `ifdd_be_role_nodes_read` | `ifdd_nodes_ro` | read role (realm and backend client role, also the client scope that adds the audience) |
-| `ifdd_keycloak_role_nodes_write`, `ifdd_keycloak_role_public`, `ifdd_keycloak_role_nodes_priv` | `ifdd_nodes_rw`, `ifdd_public`, `ifdd_nodes_priv` | further node roles (realm and backend client roles) |
+| `ifdd_be_role_nodes_read` | `ifdd_nodes_ro` | read role (realm and backend client role, also the client scope that adds the audience); shared with ifdd-be and ifdd-ui |
+| `ifdd_be_role_nodes_write`, `ifdd_be_role_public` | `ifdd_nodes_rw`, `ifdd_public` | write role and signed-in role (realm and backend client roles); shared with ifdd-be, which checks them |
+| `ifdd_keycloak_role_nodes_priv` | `ifdd_nodes_priv` | privileged read role (realm and backend client role); shared with ifdd-ui |
 | `ifdd_keycloak_group_nodes_readers`, `_writers`, `_privileged` | `ifdd_nodes_readers`, `ifdd_nodes_writers`, `ifdd_nodes_privileged` | groups granting read, read and write, read and privileged |
 | `ifdd_keycloak_api_client_id` | `ifdd-api-script` | confidential client for scripts |
 | `ifdd_keycloak_ct_client_id` | `ifdd-ct` | ifdd-ct, client credentials, has the write role |
@@ -147,7 +148,7 @@ and the service accounts of api, ct and ts hold it (ct and ts with a scope
 mapping, as their full scope is off). People get patterns only through
 groups, together with a node group for read or write. Further patterns, each
 with its group `ifdd_ctx_<pattern>`, are created in a running realm with
-`keycloak_add_context_role.py` of the meta repository.
+`ifdd-meta keycloak add-context-group` (repository ifdd-de/meta).
 
 ## The user admin client
 

@@ -61,7 +61,7 @@ The realm follows RFC 9700 (OAuth 2.0 Security Best Current Practice):
 | offline tokens | no client offers the scope `offline_access` |
 | audience `{{ cookiecutter.ifdd_oidc_jwks_audience }}` | only in the tokens of the clients that call the backend |
 | full scope | off for the backend client, ts, ct and the user admin client; they get scope mappings for the roles they need |
-| rights | the default role only grants `{{ cookiecutter.ifdd_keycloak_role_public }}`; reading, writing and privileged access come from groups |
+| rights | the default role only grants `{{ cookiecutter.ifdd_be_role_public }}`; reading, writing and privileged access come from groups |
 | refresh tokens | rotated: each is valid once |
 | logins | brute force protection with Keycloak's thresholds; password policy: at least 12 characters, not the user name |
 | events | login events kept 30 days; admin events without representations |

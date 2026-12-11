@@ -22,8 +22,8 @@ VALUES = {
     "ifdd_be_url": "{{ cookiecutter.ifdd_be_url }}",
     "ifdd_ui_url": "{{ cookiecutter.ifdd_ui_url }}",
     "ifdd_be_role_nodes_read": "{{ cookiecutter.ifdd_be_role_nodes_read }}",
-    "ifdd_keycloak_role_nodes_write": "{{ cookiecutter.ifdd_keycloak_role_nodes_write }}",
-    "ifdd_keycloak_role_public": "{{ cookiecutter.ifdd_keycloak_role_public }}",
+    "ifdd_be_role_nodes_write": "{{ cookiecutter.ifdd_be_role_nodes_write }}",
+    "ifdd_be_role_public": "{{ cookiecutter.ifdd_be_role_public }}",
     "ifdd_keycloak_role_nodes_priv": "{{ cookiecutter.ifdd_keycloak_role_nodes_priv }}",
     "ifdd_keycloak_api_client_id": "{{ cookiecutter.ifdd_keycloak_api_client_id }}",
     "ifdd_keycloak_ct_client_id": "{{ cookiecutter.ifdd_keycloak_ct_client_id }}",
@@ -82,7 +82,7 @@ for key in ("ifdd_be_url", "ifdd_ui_url"):
         errors.append(f"{key}: no trailing slash (the realm appends '/*')")
 for key in ("ifdd_keycloak_realm", "ifdd_keycloak_admin_user", "ifdd_proxy_network",
             "ifdd_oidc_backend_client_id", "ifdd_oidc_jwks_audience",
-            "ifdd_be_role_nodes_read", "ifdd_keycloak_role_nodes_write", "ifdd_keycloak_role_public",
+            "ifdd_be_role_nodes_read", "ifdd_be_role_nodes_write", "ifdd_be_role_public",
             "ifdd_keycloak_api_client_id", "ifdd_keycloak_ct_client_id",
             "ifdd_keycloak_useradmin_client_id", "ifdd_ts_oidc_client_id",
             "ifdd_ts_role_admin", "ifdd_ts_role_editor", "ifdd_ts_role_viewer",
@@ -167,8 +167,8 @@ clients = [VALUES[k] for k in ("ifdd_oidc_backend_client_id", "ifdd_keycloak_api
 clients = [c for c in clients if c]
 if len(set(clients)) != len(clients):
     errors.append(f"client ids must differ: {clients}")
-roles = [VALUES[k] for k in ("ifdd_be_role_nodes_read", "ifdd_keycloak_role_nodes_write",
-                              "ifdd_keycloak_role_public", "ifdd_keycloak_role_nodes_priv",
+roles = [VALUES[k] for k in ("ifdd_be_role_nodes_read", "ifdd_be_role_nodes_write",
+                              "ifdd_be_role_public", "ifdd_keycloak_role_nodes_priv",
                               "ifdd_ts_role_admin",
                               "ifdd_ts_role_editor", "ifdd_ts_role_viewer")]
 if len(set(roles)) != len(roles):

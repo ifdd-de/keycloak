@@ -15,9 +15,9 @@ keycloak_version = "{{ cookiecutter.ifdd_keycloak_image.split(':')[-1] }}"
 [roles]
 # Node roles exist as realm roles and as client roles of the backend client;
 # ifdd-be and ifdd-ui check the client roles (resource_access).
-public = "{{ cookiecutter.ifdd_keycloak_role_public }}"          # signed in, no further rights
+public = "{{ cookiecutter.ifdd_be_role_public }}"          # signed in, no further rights
 nodes_read = "{{ cookiecutter.ifdd_be_role_nodes_read }}"        # also the scope adding the audience
-nodes_write = "{{ cookiecutter.ifdd_keycloak_role_nodes_write }}"
+nodes_write = "{{ cookiecutter.ifdd_be_role_nodes_write }}"
 nodes_priv = "{{ cookiecutter.ifdd_keycloak_role_nodes_priv }}"
 # Context pattern for every domain context below the root (client role of the
 # backend client only; ifdd-be reads patterns from resource_access).

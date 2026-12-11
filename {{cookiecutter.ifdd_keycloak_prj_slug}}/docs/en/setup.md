@@ -106,7 +106,7 @@ One Keycloak can serve several servers, with one realm per server or stage:
 
 Create people in the admin console or with `keycloak_add_user.py` of the
 meta repository, and put them into groups. A new user only has
-`{{ cookiecutter.ifdd_keycloak_role_public }}` (signed in, no further
+`{{ cookiecutter.ifdd_be_role_public }}` (signed in, no further
 rights):
 
 | Group | Rights |
@@ -119,8 +119,9 @@ rights):
 
 Base and aspect contexts need only a node group. A domain context such as
 `sub1.dom1.{{ cookiecutter.ifdd_context_root }}` also needs a context pattern;
-groups for further patterns are created with `keycloak_add_context_role.py`
-of the meta repository ({ref}`ifdd-keycloak-realm`).
+groups for further patterns are created with
+`ifdd-meta keycloak add-context-group` of the repository ifdd-de/meta
+({ref}`ifdd-keycloak-realm`).
 
 For Grafana assign the realm roles `{{ cookiecutter.ifdd_ts_role_admin }}`,
 `{{ cookiecutter.ifdd_ts_role_editor }}` or `{{ cookiecutter.ifdd_ts_role_viewer }}`.
