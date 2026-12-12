@@ -132,7 +132,7 @@ UI check the client roles (`resource_access`).
 {%- if cookiecutter.ifdd_keycloak_lab_client_id %}
 | `{{ cookiecutter.ifdd_keycloak_lab_users_group }}`, `{{ cookiecutter.ifdd_keycloak_lab_admins_group }}` | membership only (claim `groups`): may log in to lab, administers lab |
 {%- endif %}
-| `ifdd_ctx_{{ cookiecutter.ifdd_context_root }}` | the context pattern `{{ cookiecutter.ifdd_context_root }}` |
+| `ctx_{{ cookiecutter.ifdd_context_root }}` | the context pattern `{{ cookiecutter.ifdd_context_root }}` |
 
 ## Clients
 
@@ -183,13 +183,13 @@ matching context pattern: a client role of the backend client whose name
 has a dot. Base and aspect contexts need no pattern.
 
 The realm brings one pattern, `{{ cookiecutter.ifdd_context_root }}`: a
-client role only, the group `ifdd_ctx_{{ cookiecutter.ifdd_context_root }}`
+client role only, the group `ctx_{{ cookiecutter.ifdd_context_root }}`
 that grants it, and the service accounts of
 `{{ cookiecutter.ifdd_keycloak_api_client_id }}`,
 `{{ cookiecutter.ifdd_keycloak_ct_client_id }}` and
 `{{ cookiecutter.ifdd_ts_oidc_client_id }}` hold it. People get patterns only
 through groups, together with a node group. Further patterns, each with its
-group `ifdd_ctx_<pattern>`, are created in a running realm with
+group `ctx_<pattern>`, are created in a running realm with
 `ifdd-meta keycloak add-context-group` of the repository ifdd-de/meta.
 
 ## Time series API

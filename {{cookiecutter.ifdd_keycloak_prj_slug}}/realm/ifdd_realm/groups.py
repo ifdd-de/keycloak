@@ -3,9 +3,9 @@ from . import roles
 from .model import Group
 from .values import Values
 
-# Group of a context pattern: ifdd_ctx_<pattern>. `ifdd-meta keycloak
+# Group of a context pattern: ctx_<pattern>. `ifdd-meta keycloak
 # add-context-group` (repository ifdd-de/meta) uses the same prefix.
-CONTEXT_GROUP_PREFIX = "ifdd_ctx_"
+CONTEXT_GROUP_PREFIX = "ctx_"
 
 
 def groups(v: Values) -> list[Group]:

@@ -361,7 +361,7 @@ def test_context_root(instance):
     backend = next(c for c in realm["clients"] if c["publicClient"])["clientId"]
     assert "ifdd.de" not in {r["name"] for r in realm["roles"]["realm"]}
     groups = {g["name"]: g for g in realm["groups"]}
-    assert groups["ifdd_ctx_ifdd.de"]["clientRoles"] == {backend: ["ifdd.de"]}
+    assert groups["ctx_ifdd.de"]["clientRoles"] == {backend: ["ifdd.de"]}
     accounts = {u["serviceAccountClientId"]: u for u in realm["users"]}
     for client in ("ifdd-api-script", "ifdd-ct", "ifdd-ts"):
         assert "ifdd.de" in accounts[client]["clientRoles"][backend], client
@@ -373,7 +373,54 @@ def test_context_root(instance):
 
 def test_another_context_root(tmp_path):
     realm = realm_of(render(tmp_path, ifdd_context_root="example.ifdd.de"))[1]
-    assert "ifdd_ctx_example.ifdd.de" in {g["name"] for g in realm["groups"]}
+    assert "ctx_example.ifdd.de" in {g["name"] for g in realm["groups"]}
+
+
+#: Every name variable of the template set to a name without "ifdd".
+RENAMED = {
+    "ifdd_oidc_realm": "https://id.example.test/realms/example",
+    "ifdd_oidc_backend_client_id": "example",
+    "ifdd_be_role_nodes_read": "example_nodes_ro",
+    "ifdd_be_role_nodes_write": "example_nodes_rw",
+    "ifdd_be_role_public": "example_public",
+    "ifdd_keycloak_role_nodes_priv": "example_nodes_priv",
+    "ifdd_context_root": "example.org",
+    "ifdd_keycloak_api_client_id": "example-api-script",
+    "ifdd_keycloak_ct_client_id": "example-ct",
+    "ifdd_keycloak_useradmin_client_id": "example-user-admin",
+    "ifdd_ts_oidc_client_id": "example-ts",
+    "ifdd_ts_api_oidc_client_id": "example-ts-api",
+    "ifdd_ts_api_role_read": "example_ts_ro",
+    "ifdd_ts_api_role_write": "example_ts_rw",
+    "ifdd_keycloak_ts_ingest_client_id": "example-ts-ingest",
+    "ifdd_proxy_oidc_client_id": "example-proxy",
+    "ifdd_keycloak_wf_admin_group": "example_wf_admins",
+    "ifdd_keycloak_lab_client_id": "example-lab",
+    "ifdd_keycloak_lab_users_group": "example_lab_users",
+    "ifdd_keycloak_lab_admins_group": "example_lab_admins",
+    "ifdd_keycloak_group_nodes_readers": "example_nodes_readers",
+    "ifdd_keycloak_group_nodes_writers": "example_nodes_writers",
+    "ifdd_keycloak_group_nodes_privileged": "example_nodes_privileged",
+}
+
+
+def test_no_name_is_fixed_to_ifdd(tmp_path):
+    """With every name variable renamed, no role, group, client or scope keeps "ifdd".
+
+    Found the fixed group prefix ifdd_ctx_ (now ctx_); a name that does not
+    follow its variable breaks installations that rename their roles.
+    """
+    realm = realm_of(render(tmp_path, **RENAMED))[1]
+    names = [realm["defaultRole"]["name"]]
+    names += [r["name"] for r in realm["roles"]["realm"]]
+    names += [r["name"] for roles in realm["roles"]["client"].values() for r in roles]
+    names += [g["name"] for g in realm["groups"]]
+    names += [c["clientId"] for c in realm["clients"]]
+    names += [s["name"] for s in realm["clientScopes"]]
+    for client in realm["clients"]:
+        names += client.get("defaultClientScopes", []) + client.get("optionalClientScopes", [])
+    assert [n for n in names if "ifdd" in n.lower()] == []
+    assert "ctx_example.org" in {g["name"] for g in realm["groups"]}
 
 
 def test_role_names_are_those_ifdd_be_checks(tmp_path):

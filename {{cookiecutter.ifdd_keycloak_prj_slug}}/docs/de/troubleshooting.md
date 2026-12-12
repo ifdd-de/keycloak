@@ -58,5 +58,5 @@ des Realms in der Admin-Konsole.
 | Symptom | Ursache | Abhilfe |
 |---|---|---|
 | 403 vom Backend, obwohl die Anmeldung klappt | der Benutzer ist in keiner Knotengruppe | ihn zu `{{ cookiecutter.ifdd_keycloak_group_nodes_readers }}` oder einer anderen Knotengruppe hinzufügen |
-| 403 nur für Domain-Kontexte | Benutzer oder Service-Account hat kein Kontextmuster | Gruppe `ifdd_ctx_<pattern>`; für einen älteren Realm siehe {ref}`ifdd-keycloak-realm` |
+| 403 nur für Domain-Kontexte | Benutzer oder Service-Account hat kein Kontextmuster | Gruppe `ctx_<pattern>`; für einen älteren Realm siehe {ref}`ifdd-keycloak-realm` |
 | das Login-Gate des Proxys weist einen Benutzer ab | keine bestätigte E-Mail-Adresse, oder nicht in der Gruppe, die der Dienst verlangt | Adresse setzen und bestätigen; Gruppe zuordnen |

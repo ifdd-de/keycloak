@@ -117,7 +117,7 @@ Rechte):
 | `{{ cookiecutter.ifdd_keycloak_group_nodes_writers }}` | Knoten lesen und schreiben |
 | `{{ cookiecutter.ifdd_keycloak_group_nodes_privileged }}` | lesen und privilegierter Zugriff |
 | `{{ cookiecutter.ifdd_keycloak_wf_admin_group }}` | Zugang zu wf (Login-Gate) |
-| `ifdd_ctx_{{ cookiecutter.ifdd_context_root }}` | jeder Domain-Kontext (Kontextmuster `{{ cookiecutter.ifdd_context_root }}`); zusammen mit einer Knotengruppe |
+| `ctx_{{ cookiecutter.ifdd_context_root }}` | jeder Domain-Kontext (Kontextmuster `{{ cookiecutter.ifdd_context_root }}`); zusammen mit einer Knotengruppe |
 
 Basis- und Aspekt-Kontexte brauchen nur eine Knotengruppe. Ein
 Domain-Kontext wie `sub1.dom1.{{ cookiecutter.ifdd_context_root }}` braucht

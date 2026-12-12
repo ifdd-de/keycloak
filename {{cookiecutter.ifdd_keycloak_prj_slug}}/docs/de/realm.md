@@ -137,7 +137,7 @@ UI prüfen die Client-Rollen (`resource_access`).
 {%- if cookiecutter.ifdd_keycloak_lab_client_id %}
 | `{{ cookiecutter.ifdd_keycloak_lab_users_group }}`, `{{ cookiecutter.ifdd_keycloak_lab_admins_group }}` | nur Mitgliedschaft (Claim `groups`): darf sich bei lab anmelden, verwaltet lab |
 {%- endif %}
-| `ifdd_ctx_{{ cookiecutter.ifdd_context_root }}` | das Kontextmuster `{{ cookiecutter.ifdd_context_root }}` |
+| `ctx_{{ cookiecutter.ifdd_context_root }}` | das Kontextmuster `{{ cookiecutter.ifdd_context_root }}` |
 
 ## Clients
 
@@ -188,13 +188,13 @@ passendem Kontextmuster: einer Client-Rolle des Backend-Clients, deren Name
 einen Punkt enthält. Basis- und Aspekt-Kontexte brauchen kein Muster.
 
 Der Realm bringt ein Muster mit, `{{ cookiecutter.ifdd_context_root }}`: nur
-als Client-Rolle, dazu die Gruppe `ifdd_ctx_{{ cookiecutter.ifdd_context_root }}`,
+als Client-Rolle, dazu die Gruppe `ctx_{{ cookiecutter.ifdd_context_root }}`,
 die es gewährt, und die Service-Accounts von
 `{{ cookiecutter.ifdd_keycloak_api_client_id }}`,
 `{{ cookiecutter.ifdd_keycloak_ct_client_id }}` und
 `{{ cookiecutter.ifdd_ts_oidc_client_id }}` halten es. Menschen bekommen
 Muster nur über Gruppen, zusammen mit einer Knotengruppe. Weitere Muster, je
-mit ihrer Gruppe `ifdd_ctx_<pattern>`, legt
+mit ihrer Gruppe `ctx_<pattern>`, legt
 `ifdd-meta keycloak add-context-group` des Repositorys ifdd-de/meta in einem
 laufenden Realm an.
 

@@ -58,5 +58,5 @@ events of the realm in the admin console.
 | Symptom | Cause | Remedy |
 |---|---|---|
 | 403 from the backend although the login works | the user is in no node group | add the user to `{{ cookiecutter.ifdd_keycloak_group_nodes_readers }}` or another node group |
-| 403 for domain contexts only | the user or service account has no context pattern | group `ifdd_ctx_<pattern>`; for an older realm see {ref}`ifdd-keycloak-realm` |
+| 403 for domain contexts only | the user or service account has no context pattern | group `ctx_<pattern>`; for an older realm see {ref}`ifdd-keycloak-realm` |
 | the login gate of the proxy refuses a user | no verified e-mail address, or not in the group the service requires | set and verify the address; add the group |

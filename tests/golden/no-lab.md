@@ -54,7 +54,7 @@ Client roles (checked in `resource_access` by ifdd-be and ifdd-ui, and by ifdd-t
 | `ifdd_nodes_writers` | `ifdd_nodes_ro`<br>`ifdd_nodes_rw`<br>`ifdd_nodes_ro` of `ifdd`<br>`ifdd_nodes_rw` of `ifdd` |
 | `ifdd_nodes_privileged` | `ifdd_nodes_ro`<br>`ifdd_nodes_priv`<br>`ifdd_nodes_ro` of `ifdd`<br>`ifdd_nodes_priv` of `ifdd` |
 | `ifdd_wf_admins` | membership only (claim `groups`) |
-| `ifdd_ctx_ifdd.de` | `ifdd.de` of `ifdd` |
+| `ctx_ifdd.de` | `ifdd.de` of `ifdd` |
 
 ## Client scopes
 
