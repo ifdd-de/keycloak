@@ -1,7 +1,16 @@
 # Changelog
 
-## [Unreleased]
+## [26.12.11] - 2026-12-11
 
+- Version aligned across all ifdd-de repositories (26.12.11).
+- Context groups are named `ctx_<pattern>` (before `ifdd_ctx_<pattern>`), the
+  root group `ctx_<ifdd_context_root>`. The prefix was the only name fixed to
+  `ifdd`; `ctx_` fits any naming of the other roles and groups. Upgrade: a
+  realm that is already imported keeps its `ifdd_ctx_*` groups; new realms and
+  `ifdd-meta keycloak add-context-group` use `ctx_`. Rename the groups in the
+  admin console or keep both, the client roles grant the rights.
+- New test `test_no_name_is_fixed_to_ifdd`: with every name variable renamed,
+  no role, group, client or scope keeps `ifdd`.
 - The signed-in role and the write role of the nodes come from the variables
   that ifdd-be checks: `ifdd_be_role_public` and `ifdd_be_role_nodes_write`
   replace `ifdd_keycloak_role_public` and `ifdd_keycloak_role_nodes_write`.

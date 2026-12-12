@@ -204,8 +204,8 @@
       "subGroups": []
     },
     {
-      "name": "ifdd_ctx_ifdd.de",
-      "path": "/ifdd_ctx_ifdd.de",
+      "name": "ctx_ifdd.de",
+      "path": "/ctx_ifdd.de",
       "subGroups": [],
       "clientRoles": {
         "ifdd": [

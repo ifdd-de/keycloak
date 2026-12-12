@@ -115,7 +115,7 @@ rights):
 | `{{ cookiecutter.ifdd_keycloak_group_nodes_writers }}` | read and write nodes |
 | `{{ cookiecutter.ifdd_keycloak_group_nodes_privileged }}` | read and privileged access |
 | `{{ cookiecutter.ifdd_keycloak_wf_admin_group }}` | admitted to wf (login gate) |
-| `ifdd_ctx_{{ cookiecutter.ifdd_context_root }}` | every domain context (context pattern `{{ cookiecutter.ifdd_context_root }}`); together with a node group |
+| `ctx_{{ cookiecutter.ifdd_context_root }}` | every domain context (context pattern `{{ cookiecutter.ifdd_context_root }}`); together with a node group |
 
 Base and aspect contexts need only a node group. A domain context such as
 `sub1.dom1.{{ cookiecutter.ifdd_context_root }}` also needs a context pattern;

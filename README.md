@@ -71,7 +71,7 @@ expect without repeating values.
 | `ifdd_keycloak_lab_client_id`, `ifdd_lab_host` | `ifdd-lab`, `lab.example.org` | JupyterHub of ifdd-lab (redirect `https://<lab host>/hub/oauth_callback`); full scope, so notebooks act with the rights of the user; 8 h session idle. Empty: no ifdd-lab in the installation, so no lab client, no lab groups, no secret and 30 min SSO idle in the realm. **Shared** with `ifdd-de/lab` |
 | `ifdd_keycloak_lab_users_group`, `ifdd_keycloak_lab_admins_group` | `ifdd_lab_users`, `ifdd_lab_admins` | groups that may log in to ifdd-lab and that administer its hub. **Shared** with `ifdd-de/lab` |
 | `ifdd_keycloak_proxy_gate_hosts` | `ifdd_wf_host` | comma-separated hosts behind the oauth2-proxy gate (its redirect URIs); empty: no host behind the gate, e.g. without wf. **Shared** with `ifdd-de/proxy`, whose default is empty |
-| `ifdd_context_root` | `ifdd.de` | root of the context names: a context pattern (client role of the backend client) for every domain context, its group `ifdd_ctx_<root>`, and granted to the service accounts of api, ct and ts |
+| `ifdd_context_root` | `ifdd.de` | root of the context names: a context pattern (client role of the backend client) for every domain context, its group `ctx_<root>`, and granted to the service accounts of api, ct and ts |
 
 The pre-generation hook rejects values that would render but not work (realm
 or host not matching `ifdd_oidc_realm`, trailing slashes, duplicate client or
@@ -143,11 +143,11 @@ a client role of the backend client whose name has a dot ("Contexts and
 access" in `ifdd-be-core`). Base and aspect contexts need no pattern.
 
 The realm brings one pattern, `ifdd_context_root` (default `ifdd.de`): a
-client role only (no realm role), the group `ifdd_ctx_<root>` that grants it,
+client role only (no realm role), the group `ctx_<root>` that grants it,
 and the service accounts of api, ct and ts hold it (ct and ts with a scope
 mapping, as their full scope is off). People get patterns only through
 groups, together with a node group for read or write. Further patterns, each
-with its group `ifdd_ctx_<pattern>`, are created in a running realm with
+with its group `ctx_<pattern>`, are created in a running realm with
 `ifdd-meta keycloak add-context-group` (repository ifdd-de/meta).
 
 ## The user admin client

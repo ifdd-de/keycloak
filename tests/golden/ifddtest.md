@@ -54,7 +54,7 @@ Client roles (checked in `resource_access` by ifdd-be and ifdd-ui, and by ifdd-t
 | `ifdd_nodes_writers` | `ifdd_nodes_ro`<br>`ifdd_nodes_rw`<br>`ifdd_nodes_ro` of `ifddtest`<br>`ifdd_nodes_rw` of `ifddtest` |
 | `ifdd_nodes_privileged` | `ifdd_nodes_ro`<br>`ifdd_nodes_priv`<br>`ifdd_nodes_ro` of `ifddtest`<br>`ifdd_nodes_priv` of `ifddtest` |
 | `ifdd_wf_admins` | membership only (claim `groups`) |
-| `ifdd_ctx_ifdd.de` | `ifdd.de` of `ifddtest` |
+| `ctx_ifdd.de` | `ifdd.de` of `ifddtest` |
 | `ifdd_lab_users` | membership only (claim `groups`) |
 | `ifdd_lab_admins` | membership only (claim `groups`) |
 
