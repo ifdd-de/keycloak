@@ -15,6 +15,7 @@ ifdd-ts-api has a client of its own that only carries roles: read, write and
 store patterns (client roles with a dot, the same syntax). The context root
 is its root store pattern too. Its roles are given to service accounts only.
 """
+from . import account
 from .model import Grant, Role
 from .values import Values
 
@@ -42,6 +43,10 @@ def client_roles(v: Values) -> dict[str, list[Role]]:
         Role(name=r.context_root,
              description=f"Context pattern: every domain context below {r.context_root}."),
     ]}
+    # Granted to nobody here: whoever needs one gets it in the admin console.
+    further = [Role(name=r.nodes_erase, description="Erase documents with their history."),
+               Role(name=r.names_read, description="Read names of objects by @id, no documents.")]
+    result[v.backend_client] += [role for role in further if role.name]
     if v.ts_api_client:
         result[v.ts_api_client] = [
             Role(name=r.ts_read, description="Read samples (ifdd-ts-api)."),
@@ -49,6 +54,7 @@ def client_roles(v: Values) -> dict[str, list[Role]]:
             Role(name=r.context_root,
                  description=f"Store pattern: every store below {r.context_root}."),
         ]
+    result[account.ACCOUNT] = account.roles()
     return result
 
 
@@ -109,12 +115,13 @@ def ts_writer(v: Values) -> Grant:
 
 
 def default_role(v: Values) -> Role:
-    """Granted to every user and service account of the realm: signed in only.
+    """Granted to every user and service account of the realm: signed in, and
+    the own account in the account console.
 
-    Reading needs a group (groups.py). Keycloak adds offline_access,
-    uma_authorization and two account roles to this role on import (26.8.0);
-    that cannot be prevented from the import file.
+    Reading needs a group (groups.py). Keycloak adds offline_access and
+    uma_authorization to this role on import (26.8.0); that cannot be prevented
+    from the import file.
     """
-    grant = signed_in(v)
+    grant = signed_in(v) + Grant(client={account.ACCOUNT: list(account.DEFAULT_ROLES)})
     return Role(name=f"default-roles-{v.realm}", description="${role_default-roles}",
                 realm_composites=grant.realm, client_composites=grant.client)

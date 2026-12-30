@@ -37,14 +37,15 @@ Realm roles:
 | `readwrite` | Grafana Editor (ifdd-ts). |
 | `readonly` | Grafana Viewer (ifdd-ts). |
 
-Every user and service account gets the default role `default-roles-ifdd`: `ifdd_public`, `ifdd_public` of `ifdd`. Further rights come from groups. Keycloak adds `offline_access`, `uma_authorization` and the account roles `view-profile`, `manage-account` on import; no client offers offline tokens.
+Every user and service account gets the default role `default-roles-ifdd`: `ifdd_public`, `ifdd_public` of `ifdd`, `view-profile` of `account`, `manage-account` of `account`. Further rights come from groups. Keycloak adds `offline_access` and `uma_authorization` on import; no client offers offline tokens.
 
 Client roles (checked in `resource_access` by ifdd-be and ifdd-ui, and by ifdd-ts-api for its client):
 
 | Client | Roles |
 |---|---|
-| `ifdd` | `ifdd_public`<br>`ifdd_nodes_ro`<br>`ifdd_nodes_rw`<br>`ifdd_nodes_priv`<br>`ifdd.de` |
+| `ifdd` | `ifdd_public`<br>`ifdd_nodes_ro`<br>`ifdd_nodes_rw`<br>`ifdd_nodes_priv`<br>`ifdd.de`<br>`ifdd_nodes_erase`<br>`ifdd_names_ro` |
 | `ifdd-ts-api` | `ifdd_ts_ro`<br>`ifdd_ts_rw`<br>`ifdd.de` |
+| `account` | `view-profile`<br>`manage-account`<br>`manage-account-links`<br>`view-applications`<br>`view-consent`<br>`manage-consent`<br>`view-groups`<br>`delete-account` |
 
 ## Groups
 
@@ -77,6 +78,8 @@ Plus the 16 built-in scopes of Keycloak (`ifdd_realm/builtin/`), defaults: `role
 | `ifdd-proxy` | IFDD Proxy (oauth2-proxy) | confidential, secret `IFDD_KEYCLOAK_PROXY_CLIENT_SECRET` | authorization code (PKCE S256) | https://wf.example.org/oauth2/callback | `groups` | aud += ifdd-proxy | yes | 1800 s (30 min) |
 | `ifdd-ts-api` | IFDD Time Series API | confidential, secret `IFDD_KEYCLOAK_TSAPI_CLIENT_SECRET` | – | – | – | – | yes | 1800 s (30 min) |
 | `ifdd-ts-ingest` | IFDD Time Series Ingest | confidential, secret `IFDD_KEYCLOAK_TSINGEST_CLIENT_SECRET` | client credentials | – | – | – | no | 1800 s (30 min) |
+| `account` | ${client_account} | public | authorization code (PKCE S256) | /realms/ifdd/account/* | – | – | no | 1800 s (30 min) |
+| `account-console` | ${client_account-console} | public | authorization code (PKCE S256) | /realms/ifdd/account/* | – | audience resolve (oidc-audience-resolve-mapper) | no | 1800 s (30 min) |
 
 Roles allowed into the tokens of clients without full scope (besides their own client roles):
 
@@ -87,6 +90,7 @@ Roles allowed into the tokens of clients without full scope (besides their own c
 | `ifdd-ts` | `admin`<br>`readwrite`<br>`readonly`<br>`ifdd_public`<br>`ifdd_nodes_ro`<br>`ifdd_public` of `ifdd`<br>`ifdd_nodes_ro` of `ifdd`<br>`ifdd.de` of `ifdd` |
 | `ifdd-ts-ingest` | `ifdd_ts_rw` of `ifdd-ts-api`<br>`ifdd.de` of `ifdd-ts-api` |
 | `ifdd-user-admin` | `manage-users` of `realm-management` |
+| `account-console` | `manage-account` of `account`<br>`view-groups` of `account` |
 
 ## Service accounts
 

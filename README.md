@@ -46,7 +46,7 @@ expect without repeating values.
 | `ifdd_keycloak_backup_timezone` | `UTC` | time zone of the schedule and of the dates in the file names |
 | `ifdd_keycloak_backup_keep_days`, `_keep_weeks`, `_keep_months` | `7`, `4`, `6` | how long the daily, weekly and monthly dumps are kept |
 | `ifdd_oidc_realm` | `https://keycloak.example.org/realms/ifdd` | realm URL the services use (issuer) |
-| `ifdd_keycloak_host`, `ifdd_keycloak_realm` | derived from `ifdd_oidc_realm` | public host (default for `IFDD_KEYCLOAK_HOST`) and realm name |
+| `ifdd_keycloak_host`, `ifdd_keycloak_realm` | derived from `ifdd_oidc_realm` | public host, with its port unless 443 (default for `IFDD_KEYCLOAK_HOST`), and realm name |
 | `ifdd_keycloak_extra_realms` | empty | comma-separated further realms of this Keycloak (`realm/values_<x>.toml`, e.g. one per server or stage); each gets client secrets of its own in `.env` and the compose files |
 | `ifdd_keycloak_dev_port` | `8096` | port on 127.0.0.1 in development |
 | `ifdd_keycloak_admin_user` | `admin` | temporary admin of the master realm |
@@ -56,6 +56,7 @@ expect without repeating values.
 | `ifdd_be_url`, `ifdd_ui_url` | `https://be.example.org`, `https://ui.example.org` | redirect URIs of the backend client; no trailing slash |
 | `ifdd_be_role_nodes_read` | `ifdd_nodes_ro` | read role (realm and backend client role, also the client scope that adds the audience); shared with ifdd-be and ifdd-ui |
 | `ifdd_be_role_nodes_write`, `ifdd_be_role_public` | `ifdd_nodes_rw`, `ifdd_public` | write role and signed-in role (realm and backend client roles); shared with ifdd-be, which checks them |
+| `ifdd_be_role_nodes_erase`, `ifdd_be_role_names_read` | `ifdd_nodes_erase`, `ifdd_names_ro` | erase documents with their history; read names by `@id` for the UI of another backend (client roles of the backend client, granted to nobody by default); shared with ifdd-be |
 | `ifdd_keycloak_role_nodes_priv` | `ifdd_nodes_priv` | privileged read role (realm and backend client role); shared with ifdd-ui |
 | `ifdd_keycloak_group_nodes_readers`, `_writers`, `_privileged` | `ifdd_nodes_readers`, `ifdd_nodes_writers`, `ifdd_nodes_privileged` | groups granting read, read and write, read and privileged |
 | `ifdd_keycloak_api_client_id` | `ifdd-api-script` | confidential client for scripts |

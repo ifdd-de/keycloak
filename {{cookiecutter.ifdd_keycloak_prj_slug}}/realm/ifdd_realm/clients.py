@@ -10,7 +10,7 @@ Common rules (review of 2026-10-03, following RFC 9700):
 """
 from dataclasses import replace
 
-from . import mappers, roles
+from . import account, mappers, roles
 from .builtin import Builtin
 from .model import Client, Grant, ProtocolMapper
 from .scopes import GROUPS
@@ -222,6 +222,7 @@ def clients(v: Values, b: Builtin) -> list[Client]:
     result = [backend(v, b), api_script(v, b), ct(v, b), user_admin(v, b), ts(v, b), proxy(v, b)]
     if v.ts_api_client:
         result += [ts_api(v, b), ts_ingest(v, b)]
+    result += account.clients(v.realm, b, optional_scopes(b))
     # Every client without a session setting of its own keeps 30 min idle.
     result = [replace(c, attributes=c.attributes | {SESSION: SESSION_IDLE}) for c in result]
     if v.lab_client:

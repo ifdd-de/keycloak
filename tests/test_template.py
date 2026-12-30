@@ -308,10 +308,12 @@ def test_content(instance):
     backend = next(c for c in realm["clients"] if c["publicClient"])["clientId"]
     default = realm["defaultRole"]["name"]
     role = next(r for r in realm["roles"]["realm"] if r["name"] == default)
-    # signed in only; reading comes from groups
-    assert role["composites"] == {"realm": ["ifdd_public"], "client": {backend: ["ifdd_public"]}}
+    # signed in and the own account only; reading comes from groups
+    assert role["composites"] == {"realm": ["ifdd_public"], "client": {
+        backend: ["ifdd_public"], "account": ["view-profile", "manage-account"]}}
     assert {r["name"] for r in realm["roles"]["client"][backend]} == \
-        {"ifdd_public", "ifdd_nodes_ro", "ifdd_nodes_rw", "ifdd_nodes_priv", "ifdd.de"}
+        {"ifdd_public", "ifdd_nodes_ro", "ifdd_nodes_rw", "ifdd_nodes_priv", "ifdd.de",
+         "ifdd_nodes_erase", "ifdd_names_ro"}
     groups = {g["name"]: g for g in realm["groups"]}
     assert groups["ifdd_nodes_readers"]["clientRoles"] == {backend: ["ifdd_nodes_ro"]}
     assert groups["ifdd_nodes_writers"]["clientRoles"] == {backend: ["ifdd_nodes_ro", "ifdd_nodes_rw"]}
@@ -383,6 +385,8 @@ RENAMED = {
     "ifdd_be_role_nodes_read": "example_nodes_ro",
     "ifdd_be_role_nodes_write": "example_nodes_rw",
     "ifdd_be_role_public": "example_public",
+    "ifdd_be_role_nodes_erase": "example_nodes_erase",
+    "ifdd_be_role_names_read": "example_names_ro",
     "ifdd_keycloak_role_nodes_priv": "example_nodes_priv",
     "ifdd_context_root": "example.org",
     "ifdd_keycloak_api_client_id": "example-api-script",

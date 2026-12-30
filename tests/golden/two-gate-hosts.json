@@ -83,6 +83,10 @@
           "client": {
             "ifdd": [
               "ifdd_public"
+            ],
+            "account": [
+              "view-profile",
+              "manage-account"
             ]
           }
         }
@@ -124,6 +128,20 @@
           "composite": false,
           "clientRole": true,
           "attributes": {}
+        },
+        {
+          "name": "ifdd_nodes_erase",
+          "description": "Erase documents with their history.",
+          "composite": false,
+          "clientRole": true,
+          "attributes": {}
+        },
+        {
+          "name": "ifdd_names_ro",
+          "description": "Read names of objects by @id, no documents.",
+          "composite": false,
+          "clientRole": true,
+          "attributes": {}
         }
       ],
       "ifdd-ts-api": [
@@ -144,6 +162,78 @@
         {
           "name": "ifdd.de",
           "description": "Store pattern: every store below ifdd.de.",
+          "composite": false,
+          "clientRole": true,
+          "attributes": {}
+        }
+      ],
+      "account": [
+        {
+          "name": "view-profile",
+          "description": "${role_view-profile}",
+          "composite": false,
+          "clientRole": true,
+          "attributes": {}
+        },
+        {
+          "name": "manage-account",
+          "description": "${role_manage-account}",
+          "composite": true,
+          "clientRole": true,
+          "attributes": {},
+          "composites": {
+            "client": {
+              "account": [
+                "manage-account-links"
+              ]
+            }
+          }
+        },
+        {
+          "name": "manage-account-links",
+          "description": "${role_manage-account-links}",
+          "composite": false,
+          "clientRole": true,
+          "attributes": {}
+        },
+        {
+          "name": "view-applications",
+          "description": "${role_view-applications}",
+          "composite": false,
+          "clientRole": true,
+          "attributes": {}
+        },
+        {
+          "name": "view-consent",
+          "description": "${role_view-consent}",
+          "composite": false,
+          "clientRole": true,
+          "attributes": {}
+        },
+        {
+          "name": "manage-consent",
+          "description": "${role_manage-consent}",
+          "composite": true,
+          "clientRole": true,
+          "attributes": {},
+          "composites": {
+            "client": {
+              "account": [
+                "view-consent"
+              ]
+            }
+          }
+        },
+        {
+          "name": "view-groups",
+          "description": "${role_view-groups}",
+          "composite": false,
+          "clientRole": true,
+          "attributes": {}
+        },
+        {
+          "name": "delete-account",
+          "description": "${role_delete-account}",
           "composite": false,
           "clientRole": true,
           "attributes": {}
@@ -1112,6 +1202,15 @@
           "manage-users"
         ]
       }
+    ],
+    "account": [
+      {
+        "client": "account-console",
+        "roles": [
+          "manage-account",
+          "view-groups"
+        ]
+      }
     ]
   },
   "clients": [
@@ -1487,6 +1586,102 @@
         "client.session.idle.timeout": "1800"
       },
       "protocolMappers": [],
+      "defaultClientScopes": [
+        "role_list",
+        "saml_organization",
+        "AuthnContextClassRef",
+        "profile",
+        "email",
+        "roles",
+        "web-origins",
+        "acr",
+        "basic"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "microprofile-jwt",
+        "organization"
+      ]
+    },
+    {
+      "clientId": "account",
+      "name": "${client_account}",
+      "description": "",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "clientAuthenticatorType": "client-secret",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "rootUrl": "${authBaseUrl}",
+      "baseUrl": "/realms/gatetest/account/",
+      "redirectUris": [
+        "/realms/gatetest/account/*"
+      ],
+      "webOrigins": [],
+      "frontchannelLogout": true,
+      "fullScopeAllowed": false,
+      "attributes": {
+        "post.logout.redirect.uris": "+",
+        "pkce.code.challenge.method": "S256",
+        "client.session.idle.timeout": "1800"
+      },
+      "protocolMappers": [],
+      "defaultClientScopes": [
+        "role_list",
+        "saml_organization",
+        "AuthnContextClassRef",
+        "profile",
+        "email",
+        "roles",
+        "web-origins",
+        "acr",
+        "basic"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "microprofile-jwt",
+        "organization"
+      ]
+    },
+    {
+      "clientId": "account-console",
+      "name": "${client_account-console}",
+      "description": "",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "clientAuthenticatorType": "client-secret",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "rootUrl": "${authBaseUrl}",
+      "baseUrl": "/realms/gatetest/account/",
+      "redirectUris": [
+        "/realms/gatetest/account/*"
+      ],
+      "webOrigins": [],
+      "frontchannelLogout": true,
+      "fullScopeAllowed": false,
+      "attributes": {
+        "post.logout.redirect.uris": "+",
+        "pkce.code.challenge.method": "S256",
+        "client.session.idle.timeout": "1800"
+      },
+      "protocolMappers": [
+        {
+          "name": "audience resolve",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-resolve-mapper",
+          "consentRequired": false,
+          "config": {}
+        }
+      ],
       "defaultClientScopes": [
         "role_list",
         "saml_organization",

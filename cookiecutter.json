@@ -23,6 +23,8 @@
   "ifdd_be_role_nodes_read": "ifdd_nodes_ro",
   "ifdd_be_role_nodes_write": "ifdd_nodes_rw",
   "ifdd_be_role_public": "ifdd_public",
+  "ifdd_be_role_nodes_erase": "ifdd_nodes_erase",
+  "ifdd_be_role_names_read": "ifdd_names_ro",
   "ifdd_keycloak_role_nodes_priv": "ifdd_nodes_priv",
   "ifdd_context_root": "ifdd.de",
   "ifdd_keycloak_api_client_id": "ifdd-api-script",

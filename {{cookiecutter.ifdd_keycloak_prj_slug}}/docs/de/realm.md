@@ -123,6 +123,8 @@ UI prüfen die Client-Rollen (`resource_access`).
 | `{{ cookiecutter.ifdd_be_role_nodes_read }}` | Knoten lesen; zugleich der Client Scope, der die Audience `{{ cookiecutter.ifdd_oidc_jwks_audience }}` hinzufügt |
 | `{{ cookiecutter.ifdd_be_role_nodes_write }}` | Knoten schreiben |
 | `{{ cookiecutter.ifdd_keycloak_role_nodes_priv }}` | privilegierter Lesezugriff |
+| `{{ cookiecutter.ifdd_be_role_nodes_erase }}` | ein Dokument samt Historie löschen; nur Client-Rolle, anfangs niemandem zugewiesen |
+| `{{ cookiecutter.ifdd_be_role_names_read }}` | Namen von Objekten über ihre `@id` lesen, keine Dokumente; nur Client-Rolle, anfangs niemandem zugewiesen |
 | `{{ cookiecutter.ifdd_context_root }}` | Kontextmuster für jeden Domain-Kontext unter der Wurzel; nur Client-Rolle |
 | `{{ cookiecutter.ifdd_ts_role_admin }}`, `{{ cookiecutter.ifdd_ts_role_editor }}`, `{{ cookiecutter.ifdd_ts_role_viewer }}` | Grafana Admin, Editor, Viewer (Realm-Rollen) |
 
@@ -155,6 +157,12 @@ UI prüfen die Client-Rollen (`resource_access`).
 | `{{ cookiecutter.ifdd_keycloak_lab_client_id }}` | vertraulich | Authorization Code mit PKCE S256 | `https://{{ cookiecutter.ifdd_lab_host }}/hub/oauth_callback` |
 {%- endif %}
 
+Die Datei beschreibt auch die eigenen Clients `account` und `account-console`
+von Keycloak, die Seite `/realms/{{ cookiecutter.ifdd_keycloak_realm }}/account`, auf der
+Personen ihr Passwort ändern und einen zweiten Faktor einrichten. Keycloak
+würde sie selbst anlegen, beim Import aber ohne jeden Client Scope, und die
+Seite würde allen mit 403 antworten.
+
 Die Redirect-URIs des Login-Gates kommen aus
 `ifdd_keycloak_proxy_gate_hosts`: eine je Host hinter oauth2-proxy. Leer
 heißt: kein Host hinter dem Gate; der Client behält sein Secret, hat aber
@@ -171,8 +179,9 @@ hält (Leerlauf 8 h, höchstens 24 h): Arbeit mit Notebooks dauert Stunden,
 und der Hub erneuert die Tokens. Keycloak lehnt am Client einen Wert über dem
 des Realms ab (Keycloak 26.8.1); deshalb setzt der Realm die Obergrenze, und
 jeder andere Client dieses Templates behält mit einer eigenen Einstellung 30
-Minuten (`client.session.idle.timeout`). Die eingebauten Clients von Keycloak
-(Account-Konsole) folgen dem Realm.
+Minuten (`client.session.idle.timeout`), auch die Account-Konsole. Die
+eingebauten Clients von Keycloak, die diese Datei nicht beschreibt, folgen dem
+Realm.
 
 Der lab-Client hat Full Scope: Seine Tokens tragen jede Rolle des Benutzers,
 auch später angelegte Kontextmuster, weil Notebooks in ifdd-be mit den

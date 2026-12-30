@@ -26,7 +26,10 @@ variable.
 
 | Variable | Default here | Used by |
 |---|---|---|
-| `IFDD_KEYCLOAK_HOST` | `{{ cookiecutter.ifdd_keycloak_host }}` | router rule, `KC_HOSTNAME` |
+| `IFDD_KEYCLOAK_HOST` | `{{ cookiecutter.ifdd_keycloak_host }}` | `KC_HOSTNAME`; router rule |
+{%- if ":" in cookiecutter.ifdd_keycloak_host %}
+| `IFDD_KEYCLOAK_ROUTER_HOST` | `{{ cookiecutter.ifdd_keycloak_host.split(":")[0] }}` | router rule (host without the port) |
+{%- endif %}
 | `IFDD_KEYCLOAK_DEV_PORT` | `{{ cookiecutter.ifdd_keycloak_dev_port }}` | development port on 127.0.0.1 |
 | `IFDD_KEYCLOAK_ADMIN_USER`, `IFDD_KEYCLOAK_ADMIN_PASSWORD` | `{{ cookiecutter.ifdd_keycloak_admin_user }}`, generated | temporary admin of the master realm, first start only |
 | `IFDD_KEYCLOAK_DB_PASSWORD` | generated | PostgreSQL and Keycloak |
@@ -73,5 +76,5 @@ the same name; the realm file refers to them as placeholders. Every realm of
 (`create_host_path: false`).
 
 Labels: the router `{{ cookiecutter.ifdd_keycloak_prj_slug }}` with the rule
-`Host(<IFDD_KEYCLOAK_HOST>)`, service port 8080, middleware
+`Host({{ cookiecutter.ifdd_keycloak_host.split(":")[0] }})`, service port 8080, middleware
 `security-headers@file`, network `{{ cookiecutter.ifdd_proxy_network }}`.

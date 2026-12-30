@@ -22,6 +22,9 @@ class Roles:
     # ifdd-ts-api; empty in values files written before it existed
     ts_read: str = ""
     ts_write: str = ""
+    # erase documents and read names in ifdd-be; empty likewise
+    nodes_erase: str = ""
+    names_read: str = ""
 
 
 @dataclass(frozen=True, kw_only=True)
