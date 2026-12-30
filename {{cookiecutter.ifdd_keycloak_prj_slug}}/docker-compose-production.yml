@@ -94,7 +94,8 @@ services:
       - ext-proxy-net
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.{{ cookiecutter.ifdd_keycloak_prj_slug }}.rule=Host(`${IFDD_KEYCLOAK_HOST:?set in .env}`)"
+      # The rule compares the host without its port.
+      - "traefik.http.routers.{{ cookiecutter.ifdd_keycloak_prj_slug }}.rule=Host(`${IFDD_KEYCLOAK_ROUTER_HOST:-${IFDD_KEYCLOAK_HOST:?set in .env}}`)"
       - "traefik.http.services.{{ cookiecutter.ifdd_keycloak_prj_slug }}.loadbalancer.server.port=8080"
       # Security headers from the proxy (ifdd-de/proxy, headers.yml). No csp-*:
       # Keycloak serves its admin console and login pages and sets its own CSP,
@@ -128,6 +129,10 @@ services:
       BACKUP_KEEP_DAYS: "{{ cookiecutter.ifdd_keycloak_backup_keep_days }}"
       BACKUP_KEEP_WEEKS: "{{ cookiecutter.ifdd_keycloak_backup_keep_weeks }}"
       BACKUP_KEEP_MONTHS: "{{ cookiecutter.ifdd_keycloak_backup_keep_months }}"
+    # `depends_on` holds for `docker compose up` only. After a restart of the host
+    # Docker starts all containers at once, the dump on start would hit a database
+    # that is not ready and leave the service unhealthy until the next schedule.
+    command: ["sh", "-c", "until pg_isready -q -h postgres -U keycloak -d keycloak; do sleep 1; done; exec /init.sh"]
     volumes:
       # A directory of the instance, not a volume. It must exist and belong to
       # the user above; without it compose stops instead of creating it as root.

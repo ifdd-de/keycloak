@@ -10,6 +10,10 @@
 # Public host of Keycloak, as routed by the proxy. Must match the issuer the
 # services expect: {{ cookiecutter.ifdd_oidc_realm }}
 IFDD_KEYCLOAK_HOST={{ cookiecutter.ifdd_keycloak_host }}
+{%- if ":" in cookiecutter.ifdd_keycloak_host %}
+# The same host without the port, for the router rule of Traefik.
+IFDD_KEYCLOAK_ROUTER_HOST={{ cookiecutter.ifdd_keycloak_host.split(":")[0] }}
+{%- endif %}
 
 # Port on 127.0.0.1 for local development (docker-compose-development.yml).
 IFDD_KEYCLOAK_DEV_PORT={{ cookiecutter.ifdd_keycloak_dev_port }}

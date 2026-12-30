@@ -118,6 +118,8 @@ UI check the client roles (`resource_access`).
 | `{{ cookiecutter.ifdd_be_role_nodes_read }}` | read nodes; also the client scope that adds the audience `{{ cookiecutter.ifdd_oidc_jwks_audience }}` |
 | `{{ cookiecutter.ifdd_be_role_nodes_write }}` | write nodes |
 | `{{ cookiecutter.ifdd_keycloak_role_nodes_priv }}` | privileged read access |
+| `{{ cookiecutter.ifdd_be_role_nodes_erase }}` | erase a document with its history; client role only, granted to nobody by default |
+| `{{ cookiecutter.ifdd_be_role_names_read }}` | read names of objects by `@id`, no documents; client role only, granted to nobody by default |
 | `{{ cookiecutter.ifdd_context_root }}` | context pattern for every domain context below the root; client role only |
 | `{{ cookiecutter.ifdd_ts_role_admin }}`, `{{ cookiecutter.ifdd_ts_role_editor }}`, `{{ cookiecutter.ifdd_ts_role_viewer }}` | Grafana Admin, Editor, Viewer (realm roles) |
 
@@ -150,6 +152,12 @@ UI check the client roles (`resource_access`).
 | `{{ cookiecutter.ifdd_keycloak_lab_client_id }}` | confidential | authorization code with PKCE S256 | `https://{{ cookiecutter.ifdd_lab_host }}/hub/oauth_callback` |
 {%- endif %}
 
+The file also describes Keycloak's own clients `account` and
+`account-console`, the page `/realms/{{ cookiecutter.ifdd_keycloak_realm }}/account`
+where people change their password and set up a second factor. Keycloak would
+create them itself, but during an import without any client scope, and the page
+would answer everybody with 403.
+
 The redirect URIs of the login gate come from
 `ifdd_keycloak_proxy_gate_hosts`: one per host behind oauth2-proxy. Empty
 means no host behind the gate: the client keeps its secret but has no
@@ -166,8 +174,8 @@ long (idle 8 h, at most 24 h): notebook work runs for hours, and the hub
 renews the tokens. Keycloak refuses a client value above the realm's
 (Keycloak 26.8.1), so the realm sets the upper bound and every other client
 of this template keeps 30 minutes with a setting of its own
-(`client.session.idle.timeout`). Keycloak's built-in clients (account
-console) follow the realm.
+(`client.session.idle.timeout`), the account console too. The built-in
+clients of Keycloak that this file does not describe follow the realm.
 
 The lab client has full scope: its tokens carry every role of the user,
 also context patterns created later, because notebooks act in ifdd-be with

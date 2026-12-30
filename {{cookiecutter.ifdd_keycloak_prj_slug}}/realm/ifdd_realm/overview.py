@@ -109,8 +109,7 @@ def render(realm: dict[str, Any], builtin: Builtin, values_file: str = "realm/va
     granted = grants(composites.get("realm", []), composites.get("client", {}))
     out += [f"Every user and service account gets the default role `{default_role['name']}`: "
             + ", ".join(granted) + ". Further rights come from groups. Keycloak adds "
-            "`offline_access`, `uma_authorization` and the account roles `view-profile`, "
-            "`manage-account` on import; no client offers offline tokens.", ""]
+            "`offline_access` and `uma_authorization` on import; no client offers offline tokens.", ""]
     client_roles = [[f"`{c}`", [f"`{r['name']}`" for r in rs]] for c, rs in realm["roles"]["client"].items()]
     if client_roles:
         out += ["Client roles (checked in `resource_access` by ifdd-be and ifdd-ui, "

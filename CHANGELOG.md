@@ -1,5 +1,29 @@
 # Changelog
 
+## [Unreleased]
+
+- New client roles of the backend client: `ifdd_be_role_nodes_erase` (default
+  `ifdd_nodes_erase`) and `ifdd_be_role_names_read` (default `ifdd_names_ro`),
+  the roles ifdd-be checks for `DELETE /{segment}/{id}/versions` and
+  `POST /names`. Nobody has them by default. Upgrade: create them by hand in a
+  realm that is already imported.
+- The account console (`/realms/<realm>/account`) works: the realm file describes
+  the clients `account` and `account-console` with their scopes and roles.
+  Before, Keycloak created both during the import without any client scope, and
+  the console answered every user with 403. Upgrade: the file takes effect only
+  when Keycloak creates the realm. In a running realm assign the default client
+  scopes `acr`, `basic`, `email`, `profile`, `roles` and `web-origins` to the
+  client `account-console` in the admin console.
+- A port in `ifdd_oidc_realm` (e.g. `https://id.dev.example.test:2443/realms/ifdd`)
+  works behind the proxy: the router rule uses the host without the port
+  (`IFDD_KEYCLOAK_ROUTER_HOST` in `.env`, written only then). Before, the rule
+  was ``Host(`<host>:<port>`)``, which matches no request, although the hook
+  accepts a port. Instances without a port render as before, except for the
+  fallback in the router rule.
+- The backup waits for the database before its dump on start. After a restart of
+  the host Docker starts all containers at once; the dump could fail and the
+  service stayed unhealthy until the next scheduled run.
+
 ## [26.12.12] - 2026-12-13
 
 - Version aligned across all ifdd-de repositories (26.12.12).

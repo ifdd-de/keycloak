@@ -19,6 +19,9 @@ public = "{{ cookiecutter.ifdd_be_role_public }}"          # signed in, no furth
 nodes_read = "{{ cookiecutter.ifdd_be_role_nodes_read }}"        # also the scope adding the audience
 nodes_write = "{{ cookiecutter.ifdd_be_role_nodes_write }}"
 nodes_priv = "{{ cookiecutter.ifdd_keycloak_role_nodes_priv }}"
+# Client roles of the backend client only, granted to nobody by default:
+nodes_erase = "{{ cookiecutter.ifdd_be_role_nodes_erase }}"    # erase a document with its history
+names_read = "{{ cookiecutter.ifdd_be_role_names_read }}"        # names by @id, for the UI of another backend
 # Context pattern for every domain context below the root (client role of the
 # backend client only; ifdd-be reads patterns from resource_access).
 context_root = "{{ cookiecutter.ifdd_context_root }}"

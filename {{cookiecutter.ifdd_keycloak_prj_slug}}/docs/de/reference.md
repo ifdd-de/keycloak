@@ -26,7 +26,10 @@ Template-Variable ist.
 
 | Variable | Vorgabe hier | Genutzt von |
 |---|---|---|
-| `IFDD_KEYCLOAK_HOST` | `{{ cookiecutter.ifdd_keycloak_host }}` | Router-Regel, `KC_HOSTNAME` |
+| `IFDD_KEYCLOAK_HOST` | `{{ cookiecutter.ifdd_keycloak_host }}` | `KC_HOSTNAME`; Router-Regel |
+{%- if ":" in cookiecutter.ifdd_keycloak_host %}
+| `IFDD_KEYCLOAK_ROUTER_HOST` | `{{ cookiecutter.ifdd_keycloak_host.split(":")[0] }}` | Router-Regel (Host ohne Port) |
+{%- endif %}
 | `IFDD_KEYCLOAK_DEV_PORT` | `{{ cookiecutter.ifdd_keycloak_dev_port }}` | Entwicklungsport auf 127.0.0.1 |
 | `IFDD_KEYCLOAK_ADMIN_USER`, `IFDD_KEYCLOAK_ADMIN_PASSWORD` | `{{ cookiecutter.ifdd_keycloak_admin_user }}`, erzeugt | temporärer Admin des Master-Realms, nur erster Start |
 | `IFDD_KEYCLOAK_DB_PASSWORD` | erzeugt | PostgreSQL und Keycloak |
@@ -73,5 +76,5 @@ Suffix `_<SUFFIX>` ({ref}`ifdd-keycloak-realm-own-secrets`).
 (`create_host_path: false`).
 
 Labels: der Router `{{ cookiecutter.ifdd_keycloak_prj_slug }}` mit der Regel
-`Host(<IFDD_KEYCLOAK_HOST>)`, Service-Port 8080, Middleware
+`Host({{ cookiecutter.ifdd_keycloak_host.split(":")[0] }})`, Service-Port 8080, Middleware
 `security-headers@file`, Netz `{{ cookiecutter.ifdd_proxy_network }}`.
