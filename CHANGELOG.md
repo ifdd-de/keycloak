@@ -1,7 +1,8 @@
 # Changelog
 
-## [Unreleased]
+## [26.12.13] - 2026-12-31
 
+- Version aligned across all ifdd-de repositories (26.12.13).
 - New client roles of the backend client: `ifdd_be_role_nodes_erase` (default
   `ifdd_nodes_erase`) and `ifdd_be_role_names_read` (default `ifdd_names_ro`),
   the roles ifdd-be checks for `DELETE /{segment}/{id}/versions` and
