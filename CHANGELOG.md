@@ -1,5 +1,16 @@
 # Changelog
 
+## [26.12.14] - 2026-12-31
+
+- Version aligned across all ifdd-de repositories (26.12.14).
+- Keycloak 26.8.4 (before 26.8.2), with the fixes of 26.8.3 and 26.8.4, among
+  them CVE-2026-127227: with an external identity provider one account could
+  take over another. `realm/ifdd_realm/builtin/keycloak-26.8.4.json` is a
+  partial export of a fresh realm of that version; its scopes are those of
+  26.8.2.
+- CI: apt no longer reads the Microsoft packages of the runner image, which
+  sometimes answer 403; downloads are tried again.
+
 ## [26.12.13] - 2026-12-31
 
 - Version aligned across all ifdd-de repositories (26.12.13).
