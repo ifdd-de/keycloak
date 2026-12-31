@@ -123,7 +123,7 @@ def keycloak(tmp_path_factory):
     file, realm = realm_of(render(tmp_path_factory.mktemp("live")))
     file.chmod(0o644)
     file.parent.chmod(0o755)
-    image = "quay.io/keycloak/keycloak:26.8.2"
+    image = "quay.io/keycloak/keycloak:26.8.4"
     names = sorted(set(re.findall(r"\$\{(IFDD_KEYCLOAK_\w+)\}", file.read_text())))
     environment = [f"--env={name}={secrets.token_hex(16)}" for name in names]
     container = docker(

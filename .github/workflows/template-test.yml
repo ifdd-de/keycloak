@@ -22,7 +22,9 @@ jobs:
       - run: pytest -q tests
       - name: Documentation (docs/en, docs/de) matches and builds
         run: |
-          sudo apt-get update -q
+          # The Microsoft packages of the runner image sometimes answer 403; not needed.
+          grep -rlZ packages.microsoft.com /etc/apt/sources.list.d | xargs -0r sudo rm -f || true
+          sudo apt-get -o Acquire::Retries=5 update -q
           sudo apt-get install -y -q default-jre-headless graphviz
           pip install -r tests/docs/requirements.txt
           IFDD_PLANTUML_JAR="$(tests/docs/get_plantuml.sh)"
